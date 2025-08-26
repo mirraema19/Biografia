@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isabel Martínez - Una Persona Especial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #FFB6C1, #FFC0CB, #FFE4E1);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #FF69B4;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8B008B;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.2s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.8s; }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: #FF1493;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hello-kitty {
+            width: 40px;
+            height: 40px;
+            background: #FFB6C1;
+            border-radius: 50%;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .hello-kitty::before {
+            content: '🎀';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 20px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .photo-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid #FF69B4;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 20px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 105, 180, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0);
+            }
+        }
+
+        .game-container {
+            text-align: center;
+        }
+
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 80px);
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .card {
+            width: 80px;
+            height: 80px;
+            background: #FF69B4;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 2rem;
+            transition: transform 0.3s;
+            user-select: none;
+        }
+
+        .card.flipped {
+            background: #FFC0CB;
+            transform: rotateY(180deg);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .score {
+            font-size: 1.2rem;
+            color: #8B008B;
+            margin: 10px 0;
+        }
+
+        .reset-btn {
+            background: #FF69B4;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #FF1493;
+        }
+
+        .special-message {
+            background: linear-gradient(45deg, #FF69B4, #FF1493);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #FF69B4;
+            font-size: 20px;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .memory-game {
+                grid-template-columns: repeat(3, 70px);
+            }
+            
+            .card {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Isabel Martínez</h1>
+            <p class="subtitle">Una persona especial llena de luz y alegría</p>
+        </div>
+
+        <div class="sections">
+            <div class="section">
+                <h2><span class="hello-kitty"></span>Tu Foto Especial</h2>
+                <div class="photo-container">
+                    <img src="isa.png" alt="Isabel Martínez" class="profile-photo">
+                    <p>Eres una persona increíble con una sonrisa que ilumina cualquier lugar.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="hello-kitty"></span>Cosas Lindas sobre Ti</h2>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin: 10px 0; color: #8B008B;">💖 Tu personalidad única y especial</li>
+                    <li style="margin: 10px 0; color: #8B008B;">🌟 La forma en que haces sonreír a todos</li>
+                    <li style="margin: 10px 0; color: #8B008B;">🌸 Tu amor por Hello Kitty te hace aún más adorable</li>
+                    <li style="margin: 10px 0; color: #8B008B;">✨ Eres una persona llena de bondad y luz</li>
+                    <li style="margin: 10px 0; color: #8B008B;">🎀 Tu estilo y gracia naturales</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><span class="hello-kitty"></span>Hello Kitty para Ti</h2>
+                <div style="text-align: center;">
+                    <div style="font-size: 4rem; margin: 20px 0;">🐱🎀</div>
+                    <p>¡Hello Kitty te envía muchos abrazos y besos! Al igual que ella, eres dulce, tierna y llenas de alegría el corazón de quienes te conocen.</p>
+                    <div style="font-size: 2rem; margin: 15px 0;">💕🌸🎀✨</div>
+                </div>
+            </div>
+
+            <div class="section game-container">
+                <h2><span class="hello-kitty"></span>Juego de Memoria</h2>
+                <p>¡Un jueguito divertido para ti!</p>
+                <div class="score">Intentos: <span id="attempts">0</span></div>
+                <div class="memory-game" id="gameBoard"></div>
+                <button class="reset-btn" onclick="resetGame()">Nuevo Juego</button>
+            </div>
+        </div>
+
+        <div class="special-message">
+            <h2 style="margin-bottom: 20px;">💕 Un Mensaje Especial 💕</h2>
+            <p style="font-size: 1.5rem; font-weight: bold;">Tengo ganas de hacerte mía</p>
+          
+        </div>
+    </div>
+
+    <script>
+        // Juego de memoria
+        let cards = ['🐱', '🎀', '💕', '🌸', '✨', '🌟', '💖', '🎈'];
+        let gameCards = [...cards, ...cards];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let attempts = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function createGame() {
+            shuffleArray(gameCards);
+            const gameBoard = document.getElementById('gameBoard');
+            gameBoard.innerHTML = '';
+            
+            gameCards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.dataset.symbol = symbol;
+                card.dataset.index = index;
+                card.addEventListener('click', flipCard);
+                gameBoard.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (flippedCards.length === 2) return;
+            if (this.classList.contains('flipped')) return;
+
+            this.classList.add('flipped');
+            this.textContent = this.dataset.symbol;
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                attempts++;
+                document.getElementById('attempts').textContent = attempts;
+                
+                setTimeout(() => {
+                    if (flippedCards[0].dataset.symbol === flippedCards[1].dataset.symbol) {
+                        matchedPairs++;
+                        if (matchedPairs === cards.length) {
+                            setTimeout(() => alert('¡Felicidades Isabel! 🎉'), 500);
+                        }
+                    } else {
+                        flippedCards.forEach(card => {
+                            card.classList.remove('flipped');
+                            card.textContent = '';
+                        });
+                    }
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        function resetGame() {
+            flippedCards = [];
+            matchedPairs = 0;
+            attempts = 0;
+            document.getElementById('attempts').textContent = '0';
+            createGame();
+        }
+
+        // Corazones flotantes
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.querySelector('.floating-hearts').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Inicializar
+        createGame();
+        setInterval(createFloatingHeart, 2000);
+    </script>
+</body>
+</html>
